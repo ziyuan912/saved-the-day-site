@@ -13,6 +13,18 @@
       display: grid;
       place-items: center;
     }
+    #start {
+      position: fixed;
+      z-index: 1;
+      padding: 1rem 1.5rem;
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      color: #111;
+      font: 600 1rem system-ui, sans-serif;
+      cursor: pointer;
+    }
+    #start[hidden] { display: none; }
     video {
       width: 100vw;
       height: 100vh;
@@ -21,9 +33,24 @@
   </style>
 </head>
 <body>
-  <video autoplay muted playsinline controls>
+  <button id="start" type="button">Tap to start with music</button>
+  <video id="video" playsinline controls preload="metadata">
     <source src="./save_the_date.mp4" type="video/mp4">
     Your browser does not support HTML video.
   </video>
+  <script>
+    const start = document.getElementById("start");
+    const video = document.getElementById("video");
+
+    start.addEventListener("click", async () => {
+      video.muted = false;
+      try {
+        await video.play();
+        start.hidden = true;
+      } catch (error) {
+        console.error("Unable to start video playback", error);
+      }
+    });
+  </script>
 </body>
 </html>
